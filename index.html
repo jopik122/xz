@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Solutions</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 78px 0 34px;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto 54px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: #777777;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  font-weight: 700;
+}
+
+.description {
+  max-width: 570px;
+  margin: 22px auto 0;
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-card {
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 28px;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, .58) 100%);
+}
+
+.card-content {
+  width: 100%;
+}
+
+.service-card h2 {
+  margin: 0 0 16px;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.symbol {
+  display: block;
+  color: rgba(255, 255, 255, .72);
+  font-size: 76px;
+  line-height: .9;
+  font-weight: 300;
+}
+
+.orange {
+  background: #ef7c35;
+}
+
+.orange::before,
+.lime::before,
+.turquoise::before {
+  background: linear-gradient(145deg, rgba(0, 0, 0, .02), rgba(0, 0, 0, .13));
+}
+
+.lime {
+  background: #c4d943;
+  color: #202020;
+}
+
+.lime .symbol {
+  color: rgba(32, 32, 32, .55);
+}
+
+.turquoise {
+  background: #35b9b2;
+}
+
+.photo-one {
+  background:
+    linear-gradient(135deg, rgba(23, 36, 34, .12), rgba(0, 0, 0, .18)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85") center/cover;
+}
+
+.photo-two {
+  background:
+    linear-gradient(135deg, rgba(23, 36, 34, .12), rgba(0, 0, 0, .18)),
+    url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85") center/cover;
+}
+
+.photo-three {
+  background:
+    linear-gradient(135deg, rgba(23, 36, 34, .12), rgba(0, 0, 0, .18)),
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85") center/cover;
+}
+
+footer {
+  padding-top: 34px;
+  text-align: center;
+  color: #777777;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding-top: 58px;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    width: min(100% - 32px, 420px);
+    padding-top: 42px;
+  }
+
+  .intro {
+    margin-bottom: 34px;
+  }
+
+  h1 {
+    letter-spacing: -1.2px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .service-card {
+    min-height: 250px;
+    padding: 24px;
+  }
+
+  .service-card h2 {
+    font-size: 23px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">BUSINESS SERVICES</p>
+      <h1>We'll help manage<br>your business</h1>
+      <p class="description">
+        We help businesses grow with clear ideas, thoughtful planning
+        and solutions that make everyday work easier.
+      </p>
+    </section>
+
+    <section class="services" aria-label="Our services">
+      <article class="service-card photo photo-one">
+        <div class="card-content">
+          <h2>Consultations</h2>
+          <span class="symbol" aria-hidden="true">◎</span>
+        </div>
+      </article>
+
+      <article class="service-card orange">
+        <div class="card-content">
+          <h2>Strategy</h2>
+          <span class="symbol" aria-hidden="true">⌁</span>
+        </div>
+      </article>
+
+      <article class="service-card photo photo-two">
+        <div class="card-content">
+          <h2>Investment</h2>
+          <span class="symbol" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="service-card lime">
+        <div class="card-content">
+          <h2>Marketing</h2>
+          <span class="symbol" aria-hidden="true">✳</span>
+        </div>
+      </article>
+
+      <article class="service-card photo photo-three">
+        <div class="card-content">
+          <h2>Startups</h2>
+          <span class="symbol" aria-hidden="true">◇</span>
+        </div>
+      </article>
+
+      <article class="service-card turquoise">
+        <div class="card-content">
+          <h2>Anti-Crisis</h2>
+          <span class="symbol" aria-hidden="true">⌘</span>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Smart ideas. Clear direction. Better results.</p>
+    </footer>
+  </main>
+</body>
+</html>
